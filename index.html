@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for Geosciences and Data Professionals | Prodigium Intelligence</title>
+<meta name="description" content="A 12-week virtual Python cohort for geoscientists and data professionals, starting 4 January 2027. Part 1 is free.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04140c; --surface:#0b2418; --line:#1b4631; --text:#eaf5ec; --muted:#9db8a6;
+  --green:#3ddc3d; --deep:#0f6b36; --ink:#04140c;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:1.5rem}
+section{padding:4.5rem 0}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.05rem var(--head)}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+nav{display:flex;gap:1.4rem;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--green);color:var(--ink)!important;font:800 1rem var(--head);padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--text)!important;border:2px solid var(--line)}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:4rem 0 3.5rem;background:radial-gradient(900px 400px at 85% 0,#0f6b3655,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero p.lead{font-size:1.25rem;color:var(--muted);margin:1.4rem 0 2rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+pre{background:#020b06;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;overflow-x:auto;font:500 .95rem/1.7 ui-monospace,"SF Mono",Consolas,monospace;color:#cfe8d5}
+pre .c{color:#5d8a6b}pre .k{color:var(--green)}pre .s{color:#f2d97a}
+.codecap{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:3.5rem;background:var(--surface)}
+.facts div{padding:1.3rem 1.4rem;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:800 1.35rem var(--head)}
+.facts span{color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* parts */
+.parts{display:grid;gap:1rem}
+.part{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;padding:1.4rem 1.5rem;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.part.free{background:#123d25;border-color:var(--deep)}
+.n{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 1.2rem var(--head);color:var(--green)}
+.part h3{font-size:1.3rem;margin-bottom:.25rem}
+.part p{color:var(--muted)}
+.tag{font:800 .85rem var(--head);padding:.35rem .8rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.free .tag{background:var(--green);color:var(--ink);border-color:var(--green)}
+@media(max-width:560px){.part{grid-template-columns:auto 1fr}.tag{grid-column:2;justify-self:start}}
+
+/* lists */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul.list{list-style:none;padding:0}
+ul.list li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+ul.list.check li::before{content:"✓";color:var(--green);font-weight:800;margin-right:.7rem}
+
+/* register */
+#register{background:var(--surface);border-block:1px solid var(--line)}
+.formbox{margin-top:2rem;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.formbox iframe{display:block;width:100%;height:900px;border:0}
+.note{color:var(--muted);margin-top:1rem}
+#formfallback{display:none;padding:1.5rem;background:var(--bg);color:var(--muted)}
+
+/* about */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0 3rem}
+.pillar{padding:1.3rem;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.pillar h3{font-size:1.15rem;margin-bottom:.5rem}
+.pillar p{color:var(--muted);font-size:.98rem}
+@media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pillars{grid-template-columns:1fr}}
+.about-lead{font:500 1.5rem/1.35 var(--head);max-width:40rem;letter-spacing:-.01em}
+.serve{display:flex;flex-wrap:wrap;gap:.6rem}
+.serve li{list-style:none;padding:.5rem 1rem;border:1px solid var(--line);border-radius:999px}
+.social{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.social a{padding:.6rem 1.1rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600}
+.social a:hover{border-color:var(--green);color:var(--green)}
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:1rem}
+.contact a{padding:1rem 1.4rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--surface)}
+.contact a:hover{border-color:var(--green)}
+.contact small{display:block;color:var(--muted)}
+footer{padding:2rem 0;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="logo.jpg" alt="Prodigium Intelligence logo"><span>Prodigium Intelligence</span></a>
+    <nav aria-label="Main">
+      <a href="#programme">Programme</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Don't just learn Python, <em>build your first algorithm.</em></h1>
+        <p class="lead">Stop doing manually what Python can automate in seconds. Join Python for Geosciences and Data Professionals, a 12-week virtual cohort.</p>
+        <div class="cta">
+          <a class="btn" href="#register">Register now</a>
+          <a class="btn ghost" href="#programme">See the programme</a>
+        </div>
+      </div>
+      <div aria-hidden="true">
+        <div class="codecap"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;your_first_algorithm.py</div>
+<pre><span class="c"># 40 well logs, 1 loop</span>
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">for</span> f <span class="k">in</span> Path(<span class="s">"logs"</span>).glob(<span class="s">"*.csv"</span>):
+    df = pd.read_csv(f)
+    df.describe().to_csv(<span class="s">f"summary_{f.stem}.csv"</span>)
+
+<span class="c"># done in seconds</span></pre>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><b>4 January 2027</b><span>Start date</span></div>
+      <div><b>12 weeks</b><span>3 sessions a week, 30 minutes each</span></div>
+      <div><b>Virtual</b><span>Sessions are recorded</span></div>
+      <div><b>2 January 2027</b><span>Registration deadline</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <h2>Three learning parts</h2>
+    <div class="parts">
+      <div class="part free">
+        <div class="n">1</div>
+        <div><h3>Python foundations and introductory skills</h3><p>Start here at no cost and learn the basics by writing real code.</p></div>
+        <span class="tag">Free</span>
+      </div>
+      <div class="part">
+        <div class="n">2</div>
+        <div><h3>Data science, analytics and geospatial programming</h3><p>Work with data, analyse it and map it.</p></div>
+        <span class="tag">Paid</span>
+      </div>
+      <div class="part">
+        <div class="n">3</div>
+        <div><h3>Advanced applications, automation and real-world projects</h3><p>Automate your workflows and build projects you can show.</p></div>
+        <span class="tag">Paid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>What you'll explore</h2>
+      <ul class="list">
+        <li>Python programming fundamentals</li>
+        <li>Working with data</li>
+        <li>Scientific and numerical computing</li>
+        <li>Data analytics and visualization</li>
+        <li>Geospatial programming</li>
+        <li>Statistical analysis and modelling</li>
+        <li>Automation and practical application</li>
+        <li>Cross-industry application</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What you'll gain</h2>
+      <ul class="list check">
+        <li>Cohort handbook</li>
+        <li>Practical exercises and assignments</li>
+        <li>Real-world applications</li>
+        <li>Guided projects</li>
+        <li>Certificate of completion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap">
+    <h2>Secure your spot. Registration closes 2 January 2027.</h2>
+    <p class="note" style="margin:0">Fill in the form below, or <a id="formlink" href="#register" target="_blank" rel="noopener"><u>open it in a new tab</u></a>.</p>
+    <div class="formbox">
+      <iframe id="formframe" title="Registration form" loading="lazy">Loading…</iframe>
+      <div id="formfallback">The form could not be loaded. Use the "open it in a new tab" link above.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About Prodigium Intelligence</h2>
+    <p class="about-lead">We bring knowledge, technology and innovation together to create real-world solutions. Our work turns ideas into impact.</p>
+
+    <div class="pillars">
+      <div class="pillar"><h3>GeoVision and Geospatial Intelligence</h3><p>GIS, remote sensing, cartography, spatial analysis and geology.</p></div>
+      <div class="pillar"><h3>Research and Data Intelligence</h3><p>Research consultancy, statistical analysis and data analytics.</p></div>
+      <div class="pillar"><h3>Digital Intelligence and Technology</h3><p>Python, machine learning, artificial intelligence and data science.</p></div>
+      <div class="pillar"><h3>Strategic Intelligence and Consultancy</h3><p>Environmental, geological, business and technical consultancy.</p></div>
+    </div>
+
+    <h2 style="font-size:1.6rem">Who we serve</h2>
+    <ul class="serve" style="padding:0">
+      <li>Students and researchers</li>
+      <li>Businesses and entrepreneurs</li>
+      <li>Professionals and consultants</li>
+      <li>NGOs and development organizations</li>
+      <li>Institutions and organizations</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Questions? Talk to us.</h2>
+    <div class="contact">
+      <a href="mailto:prodigiumintelligence@gmail.com"><small>Email</small>prodigiumintelligence@gmail.com</a>
+      <a href="https://wa.me/2349051153413" target="_blank" rel="noopener"><small>WhatsApp</small>+234 905 115 3413</a>
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/profile.php?id=100086435124001" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/ProdigiumIntelligence" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/prodigium-intelligence/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Prodigium Intelligence. Building Intelligence. Creating Possibilities.</div>
+</footer>
+
+<script>
+// Your Google Form link. Replace it here if you ever make a new form.
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScWTFfdg5habhU6NvtM2ms-WYkClcOKmikpn1JBFTFA7sxGdw/viewform?usp=publish-editor";
+
+(function(){
+  var ok = /^https:\/\/docs\.google\.com\/forms\//.test(FORM_URL);
+  var frame = document.getElementById("formframe");
+  var link = document.getElementById("formlink");
+  if(ok){
+    link.href = FORM_URL;
+    frame.src = FORM_URL + (FORM_URL.indexOf("?") > -1 ? "&" : "?") + "embedded=true";
+  } else {
+    frame.style.display = "none";
+    document.getElementById("formfallback").style.display = "block";
+  }
+})();
+</script>
+</body>
+</html>
